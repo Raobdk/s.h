@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepest Apologies! 😔💝✨</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #a1c4fd);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 3D Floating Elements */
+        .floating-3d {
+            position: absolute;
+            font-size: 40px;
+            pointer-events: none;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+            transform-style: preserve-3d;
+            animation: float3D 6s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes float3D {
+            0%, 100% { transform: translateY(0) rotateX(0) rotateY(0); }
+            25% { transform: translateY(-20px) rotateX(10deg) rotateY(10deg); }
+            50% { transform: translateY(-10px) rotateX(0) rotateY(20deg); }
+            75% { transform: translateY(-15px) rotateX(-10deg) rotateY(10deg); }
+        }
+
+        /* 3D Card */
+        .card-3d {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotateY(0deg);
+            width: 420px;
+            max-width: 90vw;
+            height: 500px;
+            max-height: 90vh;
+            transform-style: preserve-3d;
+            transition: transform 1s;
+            z-index: 10;
+        }
+
+        .card-3d:hover {
+            transform: translate(-50%, -50%) rotateY(10deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 25px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            overflow: hidden;
+        }
+
+        .card-front {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #e63946, #ff6b6b);
+            color: white;
+            transform: rotateY(180deg);
+            text-align: center;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            opacity: 0;
+            animation: confettiFall 5s linear forwards;
+            z-index: 2;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Interactive Elements */
+        .interactive-btn {
+            margin-top: 25px;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(to right, #e63946, #ff6b6b);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .interactive-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(230, 57, 70, 0.6);
+        }
+
+        .promise-list {
+            margin-top: 20px;
+            text-align: left;
+            width: 100%;
+        }
+
+        .promise-item {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: rgba(255, 182, 193, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        /* Emotional Meter */
+        .emotion-meter {
+            width: 100%;
+            height: 20px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .emotion-fill {
+            height: 100%;
+            background: linear-gradient(to right, #e63946, #ffb347);
+            width: 0%;
+            border-radius: 10px;
+            transition: width 2s;
+        }
+
+        /* Particle Background */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* Heartbeat Animation */
+        .heartbeat {
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.1); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Flip Card Button */
+        .flip-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: #e63946;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        h1 {
+            color: #e63946;
+            margin-bottom: 15px;
+            font-size: 28px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .highlight {
+            color: #e63946;
+            font-weight: bold;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #e63946, #ffb347);
+            width: 0%;
+            border-radius: 5px;
+            transition: width 3s;
+        }
+
+        /* Signature */
+        .signature {
+            margin-top: 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 24px;
+            color: #e63946;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .card-3d {
+                width: 350px;
+                height: 450px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            p {
+                font-size: 14px;
+            }
+            
+            .promise-item {
+                font-size: 13px;
+            }
+            
+            .interactive-btn {
+                padding: 12px 24px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card-3d {
+                width: 300px;
+                height: 420px;
+                padding: 20px;
+            }
+            
+            .card-front, .card-back {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 22px;
+            }
+            
+            .floating-3d {
+                font-size: 30px;
+            }
+        }
+
+        /* Floating hearts animation */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) scale(0.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Background -->
+    <div id="particles-js"></div>
+
+    <!-- 3D Floating Elements -->
+    <div class="floating-3d" style="left: 10%; top: 15%; animation-delay: 0s;">❤️</div>
+    <div class="floating-3d" style="left: 85%; top: 20%; animation-delay: 1s;">😔</div>
+    <div class="floating-3d" style="left: 15%; top: 80%; animation-delay: 2s;">💖</div>
+    <div class="floating-3d" style="left: 80%; top: 70%; animation-delay: 3s;">✨</div>
+    <div class="floating-3d" style="left: 50%; top: 10%; animation-delay: 4s;">🙏</div>
+
+    <!-- 3D Card -->
+    <div class="card-3d">
+        <div class="card-front">
+            <div class="heartbeat" style="font-size: 50px; margin-bottom: 20px;">💔</div>
+            <h1>I'm Truly Sorry! 😔</h1>
+            <p>Mujh se ghalti ho gayi, maine jhooth bola aur tum hurt ho gayi. Yeh mere liye bahut bada mistake tha.</p>
+            
+            <div class="promise-list">
+                <div class="promise-item"><i class="fas fa-check-circle" style="color: #e63946;"></i> Kabhi bhi jhooth nahi bolunga</div>
+                <div class="promise-item"><i class="fas fa-check-circle" style="color: #e63946;"></i> Hamesha sach bolunga</div>
+                <div class="promise-item"><i class="fas fa-check-circle" style="color: #e63946;"></i> Tumhare feelings ka khayal rakhunga</div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span>Apology Sincerity</span>
+                    <span id="sincerity-percent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="sincerity-bar"></div>
+                </div>
+            </div>
+            
+            <button class="interactive-btn" onclick="showSincerity()">
+                <i class="fas fa-heart"></i> Show My Sincerity
+            </button>
+            
+            <div class="signature">- Your Sorry Person</div>
+            
+            <button class="flip-btn" onclick="flipCard()">
+                <i class="fas fa-sync-alt"></i>
+            </button>
+        </div>
+        
+        <div class="card-back">
+            <h2>Thank You! 💖</h2>
+            <p style="color: white; margin-top: 20px;">If you forgive me, I promise to be better and never hurt you again.</p>
+            <div style="font-size: 80px; margin: 30px 0;" class="heartbeat">💝</div>
+            <button class="interactive-btn" onclick="forgiveMe()">
+                <i class="fas fa-gift"></i> Please Forgive Me
+            </button>
+        </div>
+    </div>
+
+    <!-- Emotional Meter -->
+    <div style="position: fixed; top: 30px; left: 30px; background: rgba(255,255,255,0.9); padding: 15px; border-radius: 15px; width: 250px; z-index: 5;">
+        <h3 style="color: #e63946; margin-bottom: 10px;">Emotional State <i class="fas fa-heartbeat"></i></h3>
+        <div>Apology Level: <span id="apology-level">0%</span></div>
+        <div class="emotion-meter">
+            <div class="emotion-fill" id="emotion-fill"></div>
+        </div>
+        <div style="margin-top: 10px; font-size: 14px; color: #666;">The more you interact, the more sincere I become!</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Initialize particles background
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#e63946" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 5, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#ff6b6b",
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" }
+                }
+            }
+        });
+
+        // Create floating 3D elements dynamically
+        function createFloatingElement() {
+            const element = document.createElement('div');
+            element.className = 'floating-3d';
+            element.style.left = Math.random() * 100 + '%';
+            element.style.top = Math.random() * 100 + '%';
+            element.style.fontSize = (30 + Math.random() * 40) + 'px';
+            
+            const emojis = ['❤️', '💔', '💖', '✨', '😔', '🙏', '🥺', '😭', '💝', '🎁'];
+            element.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            element.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(element);
+            
+            setTimeout(() => element.remove(), 10000);
+        }
+
+        // Create confetti
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 60%)`;
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        // Flip card function
+        function flipCard() {
+            const card = document.querySelector('.card-3d');
+            card.style.transform = card.style.transform.includes('rotateY(180deg)') 
+                ? 'translate(-50%, -50%) rotateY(0deg)' 
+                : 'translate(-50%, -50%) rotateY(180deg)';
+        }
+
+        // Show sincerity progress
+        function showSincerity() {
+            const sincerityBar = document.getElementById('sincerity-bar');
+            const sincerityPercent = document.getElementById('sincerity-percent');
+            const apologyLevel = document.getElementById('apology-level');
+            const emotionFill = document.getElementById('emotion-fill');
+            
+            let percent = 0;
+            const interval = setInterval(() => {
+                percent += 2;
+                sincerityBar.style.width = percent + '%';
+                sincerityPercent.innerText = percent + '%';
+                apologyLevel.innerText = percent + '%';
+                emotionFill.style.width = percent + '%';
+                
+                if (percent >= 100) {
+                    clearInterval(interval);
+                    createConfetti();
+                    
+                    // Add more floating elements
+                    for (let i = 0; i < 10; i++) {
+                        setTimeout(createFloatingElement, i * 300);
+                    }
+                }
+            }, 50);
+        }
+
+        // Forgive me function with multiple responses
+        function forgiveMe() {
+            const responses = [
+                "Thank you so much! 💖 I promise to be better!",
+                "Yay! You made my day! 🥹 I'll never let you down again!",
+                "You have a heart of gold! ✨ I'll cherish your forgiveness forever!",
+                "This means the world to me! 🌎 I'll prove I deserve your trust!",
+                "I'm so grateful! 😭 From today, only truth and honesty!",
+                "You're amazing! 💝 I'll make it up to you, I promise!"
+            ];
+            
+            const response = responses[Math.floor(Math.random() * responses.length)];
+            
+            // Create a notification
+            const notification = document.createElement('div');
+            notification.style.position = 'fixed';
+            notification.style.top = '20px';
+            notification.style.right = '20px';
+            notification.style.background = 'linear-gradient(to right, #e63946, #ff6b6b)';
+            notification.style.color = 'white';
+            notification.style.padding = '15px 25px';
+            notification.style.borderRadius = '10px';
+            notification.style.boxShadow = '0 5px 15px rgba(0,0,0,0.2)';
+            notification.style.zIndex = '1000';
+            notification.innerText = response;
+            
+            document.body.appendChild(notification);
+            
+            // Create massive confetti
+            createConfetti();
+            createConfetti();
+            
+            // Add celebration emojis
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const celeb = document.createElement('div');
+                    celeb.className = 'floating-3d';
+                    celeb.style.left = Math.random() * 100 + '%';
+                    celeb.style.top = Math.random() * 100 + '%';
+                    celeb.style.fontSize = '40px';
+                    celeb.innerText = ['🎉', '🎊', '🥳', '💃', '🕺', '🌟'][Math.floor(Math.random() * 6)];
+                    document.body.appendChild(celeb);
+                    
+                    setTimeout(() => celeb.remove(), 3000);
+                }, i * 100);
+            }
+            
+            // Flip card back to front after 3 seconds
+            setTimeout(() => {
+                const card = document.querySelector('.card-3d');
+                card.style.transform = 'translate(-50%, -50%) rotateY(0deg)';
+            }, 3000);
+            
+            // Remove notification after 5 seconds
+            setTimeout(() => notification.remove(), 5000);
+        }
+
+        // Create initial floating elements
+        for (let i = 0; i < 15; i++) {
+            setTimeout(() => createFloatingElement(), i * 500);
+        }
+
+        // Start sincerity at 25%
+        window.onload = function() {
+            setTimeout(() => {
+                document.getElementById('sincerity-bar').style.width = '25%';
+                document.getElementById('sincerity-percent').innerText = '25%';
+                document.getElementById('apology-level').innerText = '25%';
+                document.getElementById('emotion-fill').style.width = '25%';
+            }, 1000);
+        };
+
+        // Add mouse follower hearts
+        document.addEventListener('mousemove', function(e) {
+            if (Math.random() > 0.7) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'absolute';
+                heart.style.left = e.pageX + 'px';
+                heart.style.top = e.pageY + 'px';
+                heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '100';
+                heart.style.opacity = '0.8';
+                heart.style.animation = `floatUp 2s forwards`;
+                
+                document.body.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 2000);
+            }
+        });
+    </script>
+</body>
+</html>
